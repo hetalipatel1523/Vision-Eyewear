@@ -1,0 +1,97 @@
+/* Apply the Poppins font to the entire document */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #59c7d4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Style the container for the login and create account forms */
+.container {
+    margin: 20px;
+}
+
+/* Style the boxes */
+.box {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 100px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Style the button with #00FFFF color on hover */
+.button {
+    background-color: #000000;
+    border-radius: 50px;
+    color: #fff;
+    border: none;
+    margin-top: 20px;
+    padding: 10px 200px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* Hover effect */
+.button:hover {
+    background-color: #009999; /* Change the color on hover */
+}
+
+/* Style the username and password fields */
+input[type="text"],
+input[type="password"] {
+    width: 90%;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+/* Style the labels for username and password */
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* .alert {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ff0000;
+    background-color: #ffecec;
+    color: #f73c3c;
+    border-radius: 5px;
+} */
+
+.alert {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.alert-danger {
+    border: 1px solid #ff0000;
+    background-color: #ffecec;
+    color: #ff0000;
+}
+
+.alert-success {
+    border: 1px solid #00ff00;
+    background-color: #eaffea;
+    color: #000000;
+}
+
+
+@media (max-width: 768px) {
+    /* Adjust padding and button width for smaller screens */
+    .box {
+        padding: 10px;
+    }
+    .button {
+        width: 100%;
+    }
+}

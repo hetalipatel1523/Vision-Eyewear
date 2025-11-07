@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- header start -->
+    <header class="header">
+        <img src="images/ViSIONNNN.png" alt="logo" style="width: 100px; height: 150x;">
+
+        <nav class="navbar">
+            <h1>Admin panel</h1>
+        </nav>
+
+        <div class="icons">
+            <div class="fas fa-bars" id="cart-btn"></div>
+        </div>
+
+        <div class="menu">
+            <ul>
+                <li><a href="CustomerDetails.php">Customer Details</a></li>
+                <li><a href="ProductDetails.php">Product Details</a></li>
+                <li><a href="AddProducts.php">Add Products</a></li>
+                <li><a href="Customer Order.php">Customer Order Details</a></li>
+                <li><a href="../index.php">Log Out</a></li>
+            </ul>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+        <script src="script.js"></script>
+    </header>
+    <section id="home">
+        <div class="heading">
+            <span>Home</span>
+        </div>
+        <?php include 'add_product.php'; ?>
+    </section>
+
+</body>
+
+</html>

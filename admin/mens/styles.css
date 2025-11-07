@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
+
+:root{
+    --golden:#FFD700;
+    --tq:#00FFFF;
+    --white:#fff;
+    --lightblue:#ADD8E6;
+    --newblue:#010045;
+    --blue:#00007c;
+    --black:#130f40;
+    --light-color:#666;
+    --box-shadow:0 .5rem 1.5rem rgba(0,0,0,.1);
+    --border:.2rem solid rgba(0,0,0,.1);
+    --outline:.1re, solid rgba(0,0,0,.1);
+    --outline-hover:.2rem solid var(--black);
+}
+
+*{
+    font-family: 'Poppins', sans-serif;
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    outline: none; border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: all .2s linear;
+}
+
+html{
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+}
+
+body{
+    background: #fff;
+}
+
+section{
+    padding: 2rem 9%;
+}
+
+.heading{
+    text-align: center;
+    padding: 2rem 0;
+    padding-bottom: 3rem;
+    font-size: 3.5rem;
+    color: var(--black);
+}
+
+.heading span{
+    background: var(--lightblue);
+    color: #130f40;
+    display: inline-block;
+    padding: .5rem 3rem;
+    clip-path: polygon(100% 0,93% 50%,100% 99%,0% 100%,7% 50%,0% 0%);
+}
+
+.btn{
+    margin-top: 1rem;
+    display: inline-block;
+    padding: .8rem 3rem;
+    font-size: 1.7rem;
+    border-radius: .5rem;
+    border: .2rem solid var(--black);
+    color: var(--black);
+    cursor: pointer;
+    background: none;
+}
+
+.btn:hover{
+    background:var(--lightblue);
+}
+
+.header{
+    position: fixed;
+    top:0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 9%;
+    background: #fff;
+    box-shadow: var(--box-shadow);
+}
+
+.header .navbar h1{
+    font-size: 3rem;
+    margin: 1rem;
+    color: var(--newblue);
+}
+
+.header .navbar a:hover{
+    color:var(--black);
+}
+
+.header .icons div{
+    height: 4.5rem;
+    width: 4.5rem;
+    line-height: 4.5rem;
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--black);
+    font-size: 2rem;
+    cursor: pointer;
+    margin-left: .3rem;
+    text-align: center;
+}
+
+.header .icons div:hover{
+    background: var(--blue);
+    color: #fff;
+}
+.header .bars{
+    position: absolute;
+    top: 110%; right: -110%;
+    padding: 1rem;
+    border-radius: .5rem;
+    box-shadow: var(--box-shadow);
+    width: 30rem;
+    background: #000000;
+}
+
+.header .bars.active{
+    right: 2rem;
+    transition: .4s linear;
+}
+
+.header .bars .box{
+    display: flex;
+    align-items:start;
+    gap: 1rem;
+    position: relative;
+    margin: 1rem 0;
+}
+
+.header .bars.box img{
+    height: 10rem;
+}
+
+.header .bars .box .fa-trash{
+    font-size: 1.5rem;
+    position: absolute;
+    top:90% ; right:2rem;
+    cursor: pointer;
+    color: var(--light-color);
+    transform: translateY(-50%);
+}
+
+.header .bars .box .fa-trash:hover{
+    color: var(--blue);
+}
+
+.header .bars .box .content h3{
+    color: var(--black);
+    font-size: 1.7rem;
+    padding-bottom: 1rem;
+}
+
+.header .bars .box .content span{
+    color: var(--black);
+    font-size: 1.4rem;
+}
+
+.header .bars .box .content .quantity{
+    font-size: 1.5rem;
+    padding: 1rem 0;
+    text-align: center;
+    color: var(--black);
+}
+
+.total{
+    font-size: 2rem;
+    text-align: center;
+}
+
+.header .bars .btn{
+    display: block;
+    text-align: center;
+    margin: 1rem;
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    right: -300px; /* Initially hidden */
+    width: 300px; /* Adjust the width as needed */
+    height: 100%;
+    background-color: var(--newblue);
+    color: #000000;
+    z-index: 999;
+    transition: right 0.4s ease-in-out;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.menu ul li {
+    padding: 10px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+}
+
+.menu.active {
+    right: 0; /* Slide in from the right when active */
+}
+
+/* sd */
+
+.categories .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    gap: 1.5rem;
+}
+
+.categories .box-container .box{
+    margin-left: 0;
+    width: 265.297px;
+    padding:3rem 2rem;
+    border-radius: .5rem;
+    background: #ffffff;
+    box-shadow: var(--box-shadow);
+    outline: var(--outline);
+    text-align: center;
+}
+
+.categories .box-container .box:hover{
+    transform: scale(1.05); 
+    box-shadow: 0px 4px 8px #00007c;
+}
+
+.categories .box-container .box img{
+    margin: 1rem;
+    height: 105rem;
+    
+}
+  
+  /* Additional CSS can be added as needed */
+  

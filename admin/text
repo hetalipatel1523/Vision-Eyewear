@@ -1,0 +1,227 @@
+	<script>
+		function printSlip() {
+			window.print();
+		}
+	</script>
+
+<%@page import="java.sql.*"%>
+<%@page import="java.text.DecimalFormat"%>
+<%@page import="java.util.Locale"%>
+
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>QuickKart - Order Confirmed</title>
+<link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+<link rel="stylesheet" href="css/confirm_order.css">
+<link rel="stylesheet" type="text/css" href="css/print-styles.css"
+	media="print">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+</head>
+<body>
+
+	<div id="loader">
+		<div class="loader-text">Please await order processing...</div>
+	</div>
+
+	<h1 style="text-decoration: underline; margin-top: 15px;">QUICKKART</h1>
+	<h1 style="text-decoration: none; margin-top: 15px;">
+		Order Confirmation <i class="fa-solid fa-circle-check"
+			style="color: #008528;"></i>
+	</h1>
+	<h2>Your Order Details</h2>
+
+
+	<table border="1" style="margin-top: 15px">
+		<tr>
+			<th>Product Name</th>
+			<th>Price</th>
+			<th>Quantity</th>
+			<th>Total Price</th>
+
+		</tr>
+		<?php
+		String email = request.getParameter("email");
+		/*String id=request.getParameter("id");*/
+		int Id = (Integer) session.getAttribute("id");
+		int total_price = 0;
+
+		DecimalFormat decimalFormat = (DecimalFormat) DecimalFormat.getInstance(Locale.US);
+		decimalFormat.applyPattern("#,###"); // Use comma as a thousand separator
+		try {
+			Class.forName("oracle.jdbc.driver.OracleDriver");
+			Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "NARENDRA", "2003");
+
+			PreparedStatement pstm = conn.prepareStatement("SELECT * FROM customer_order_confirm where id=?");
+			pstm.setInt(1, Id);
+
+			ResultSet resultSets = pstm.executeQuery();
+
+			while (resultSets.next()) {
+				String product_name = resultSets.getString("product_name");
+				int product_price = resultSets.getInt("product_price");
+				int product_quantity = resultSets.getInt("product_quantity");
+				String paymentoption = resultSets.getString("paymentoption");
+				int product_total_price = product_price * product_quantity;
+				total_price += product_total_price;
+		?>
+
+
+		<tr>
+			<td><%=product_name%></td>
+			<td><%=decimalFormat.format(product_price)%></td>
+			<td><%=product_quantity%></td>
+			<td><%=decimalFormat.format(product_total_price)%></td>
+		</tr>
+
+		<%
+		}
+		} catch (Exception e) {
+		out.println(e);
+		System.out.println(e);
+		}
+		%>
+
+		<tr>
+			<td style="font-size: 20px"><b>Total Amount</b></td>
+			<td></td>
+			<td></td>
+			<td style="font-size: 20px; text-align: center;"><b>&#8377;
+					<%=decimalFormat.format(total_price)%></b></td>
+		</tr>
+	</table>
+
+	<h2 style="text-align: center; font-size: 30px;">User Details</h2>
+
+	<table style="margin-top: 13px">
+		<%
+		int Ids = (Integer) session.getAttribute("id");
+		try {
+			Class.forName("oracle.jdbc.driver.OracleDriver");
+			Connection connection = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "NARENDRA", "2003");
+
+			PreparedStatement pstmt = connection.prepareStatement("SELECT * FROM customer_order_confirm where id= ?");
+			pstmt.setInt(1, Ids);
+
+			ResultSet resultSet = pstmt.executeQuery();
+			if (resultSet.next()) {
+				String emails = resultSet.getString("email");
+				String CUSTOMER_NAME = resultSet.getString("CUSTOMER_NAME");
+				String ADDRESS = resultSet.getString("ADDRESS");
+				String PIN_CODE = resultSet.getString("PIN_CODE");
+				String STATE = resultSet.getString("STATE");
+				String PAYMENTOPTION = resultSet.getString("PAYMENTOPTION");
+
+				Long contact_number = Long.parseLong(resultSet.getString("phone_number"));
+				String city = resultSet.getString("CITY");
+		%>
+		<tr>
+			<td style="font-weight: 600;">Full Name:</td>
+			<td><%=CUSTOMER_NAME%></td>
+		</tr>
+		<tr>
+			<td style="font-weight: 600;">Email:</td>
+			<td><%=emails%></td>
+		</tr>
+		<tr>
+			<td style="font-weight: 600;">Phone Number:</td>
+			<td><%=contact_number%></td>
+		</tr>
+		<tr>
+			<td style="font-weight: 600;">City:</td>
+			<td><%=city%></td>
+		</tr>
+		<tr>
+			<td style="font-weight: 600;">State:</td>
+			<td><%=STATE%></td>
+		</tr>
+		<tr>
+			<td style="font-weight: 600;">Pin-code:</td>
+			<td><%=PIN_CODE%></td>
+		</tr>
+		<tr>
+			<td style="font-weight: 600;">Address:</td>
+			<td><%=ADDRESS%></td>
+		</tr>
+		<tr>
+			<td style="font-weight: 600;">Payment Method:</td>
+			<td><%=PAYMENTOPTION%></td>
+		</tr>
+		<%
+		}
+		} catch (Exception e) {
+		out.println(e);
+		System.out.println(e);
+		}
+		%>
+	</table>
+
+	<div class="confirm" style="text-align: center;">
+		<h3>Your order has been placed successfully. Thank you for
+			choosing QuickKart for your shopping needs!</h3>
+	</div>
+
+	<div class="btn">
+
+		<button type="button" class="btn btn-primary checkout-btn check"
+			onclick="printSlip()">Download Invoice</button>
+
+		 <button type="button" onclick="continueShopping()">Continue Shopping</button>
+
+
+	</div>
+
+	<script>
+		function printSlip() {
+			window.print();
+		}
+	</script>
+
+
+
+	<!-- Loading Spinner -->
+
+	<!-- 	<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(function () {
+            document.querySelector("#loader").style.display = "none";
+        }, 3000);
+    });
+	</script> -->
+
+	<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+        var id = '<%= Id %>'; // Get the id from JSP
+        
+        if (id && !localStorage.getItem('loaderShownForId' + id)) {
+            setTimeout(function() {
+                document.querySelector("#loader").style.display = "none";
+                localStorage.setItem('loaderShownForId' + id, 'true');
+            }, 3000);
+        } else {
+            document.querySelector("#loader").style.display = "none";
+        }
+    });
+</script>
+
+
+
+	<script type="text/javascript">
+	
+	    function continueShopping() {
+	    	localStorage.clear();
+	        // Add your redirection logic here
+	        // For example, you can redirect to the home page or any other page.
+	        window.location.replace("index.jsp"); // Replace with your desired URL.
+	    }
+	</script>
+
+
+
+</body>
+</html>
